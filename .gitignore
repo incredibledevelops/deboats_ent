@@ -1,0 +1,238 @@
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ============================================================
+# Virtual Environments
+# ============================================================
+venv/
+env/
+ENV/
+.venv/
+.env/
+virtualenv/
+.conda/
+.python-version
+
+# ============================================================
+# Flask / Web
+# ============================================================
+instance/
+.webassets-cache
+*.flaskenv
+flask_session/
+session/
+sessions/
+*.pid
+*.seed
+*.pid.lock
+
+# ============================================================
+# Environment Variables / Secrets
+# ============================================================
+.env
+.env.*
+!.env.example
+*.env
+secrets.json
+config.local.py
+*.pem
+*.key
+*.crt
+*.p12
+credentials*.json
+service-account*.json
+
+# ============================================================
+# MongoDB / Database dumps
+# ============================================================
+*.mdb
+*.ns
+*.lock
+dump/
+mongodump/
+mongo-backup/
+backups/
+*.bson
+*.bson.gz
+data/db/
+
+# ============================================================
+# Uploaded / Generated Files
+# ============================================================
+uploads/
+static/uploads/
+static/generated/
+media/
+static/media/
+*.log
+logs/
+log/
+error.log
+access.log
+flask.log
+
+# ============================================================
+# Exported / Imported Data
+# ============================================================
+exports/
+imports/
+*.csv
+*.xlsx
+*.xls
+*.json
+!package.json
+!package-lock.json
+!requirements.json
+!manifest.json
+!static/**/*.json
+
+# ============================================================
+# Node / Frontend Build (in case you add bundlers later)
+# ============================================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+.npm/
+.yarn/
+coverage/
+.cache/
+.parcel-cache/
+dist/
+build/
+.vite/
+
+# ============================================================
+# Testing / Coverage
+# ============================================================
+.pytest_cache/
+.tox/
+.nox/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+.hypothesis/
+nosetests.xml
+
+# ============================================================
+# Type Checking / Linting / Formatting
+# ============================================================
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+.flake8
+.pyre/
+.pytype/
+.pylint.d/
+
+# ============================================================
+# IDEs / Editors
+# ============================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+.project
+.settings/
+*.iml
+*.ipr
+*.iws
+.classpath
+
+# ============================================================
+# OS Files
+# ============================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+.AppleDouble
+.LSOverride
+
+# ============================================================
+# Temporary / Cache
+# ============================================================
+tmp/
+temp/
+.tmp/
+*.tmp
+*.temp
+*.bak
+*.backup
+*.orig
+*.rej
+*.swp
+*.swo
+.cache/
+.cogs/
+*.pid
+
+# ============================================================
+# Docker (if used)
+# ============================================================
+.docker/
+docker-compose.override.yml
+
+# ============================================================
+# Jupyter Notebooks (if used)
+# ============================================================
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ============================================================
+# Heroku / Deployment
+# ============================================================
+.heroku/
+Procfile.local
+app.json.local
+runtime.txt.local
+
+# ============================================================
+# Local Development Overrides
+# ============================================================
+local_settings.py
+local_config.py
+settings_local.py
+*.local.py
+*.local.json
+*.local.env
