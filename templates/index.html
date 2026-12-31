@@ -351,6 +351,36 @@
   .pos-cart-actions .btn-complete:hover{background:var(--brand);}
   .pos-cart-actions .btn-complete:disabled{opacity:.6;cursor:not-allowed;}
 
+  /* Barcode Scanner */
+  .pos-barcode-wrap input#pos-barcode{font-size:15px;font-weight:600;letter-spacing:.05em;}
+  .pos-barcode-wrap button{white-space:nowrap;}
+
+  /* Improved Cart Layout - larger, clearer items */
+  .pos-cart-item{
+    display:flex;align-items:flex-start;gap:12px;padding:14px 12px;border-bottom:1px solid var(--border-2);
+    background:#fff;border-radius:10px;margin:6px 0;position:relative;
+  }
+  .pos-cart-item:last-child{border-bottom:none;}
+  .pos-cart-item:hover{background:var(--surface-2);border-color:var(--brand-light);}
+  .pos-cart-item-line{font-size:11px;color:var(--muted-2);position:absolute;top:16px;left:12px;font-weight:700;min-width:16px;text-align:center;}
+  .pos-cart-item-thumb{width:64px;height:64px;border-radius:10px;background:var(--surface-2);border:1.5px solid var(--border-2);
+    display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;overflow:hidden;}
+  .pos-cart-item-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .pos-cart-item-thumb .no-img{color:var(--muted-2);}
+  .pos-cart-item-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+  .pos-cart-item-name{font-weight:800;font-size:15px;line-height:1.25;color:var(--text);margin:0;display:block;}
+  .pos-cart-item-sku{font-size:11px;color:var(--muted);display:block;margin-bottom:2px;}
+  .pos-cart-item-type-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:10px;font-size:9.5px;font-weight:700;background:var(--surface-2);color:var(--muted);border:1px solid var(--border);margin-top:2px;}
+  .pos-cart-item-price{font-size:13px;color:var(--muted);display:block;font-variant-numeric:tabular-nums;}
+  .pos-cart-item-line-total{font-weight:800;font-size:14px;color:var(--brand);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .pos-cart-item-controls{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap;}
+  .pos-cart-item-qty-wrap{display:flex;align-items:center;gap:6px;border:1.5px solid var(--border);border-radius:10px;background:#fff;padding:4px 8px;}
+  .pos-cart-item-qty-btn{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:none;border-radius:8px;background:var(--surface-2);color:var(--brand);font-weight:800;font-size:15px;cursor:pointer;transition:background .15s;}
+  .pos-cart-item-qty-btn:hover{background:var(--brand-light);color:#fff;}
+  .pos-cart-item-qty-input{width:42px;padding:6px 4px;font-size:14px;font-weight:800;text-align:center;border:none;border-radius:6px;background:#fff;color:var(--text);}
+  .pos-cart-item-remove{background:none;border:none;color:var(--danger);font-size:18px;cursor:pointer;padding:6px;border-radius:8px;margin-left:auto;}
+  .pos-cart-item-remove:hover{background:var(--danger-light);}
+
   /* Loyalty Display */
   .pos-loyalty-card{background:linear-gradient(135deg,#fff8e6 0%,#fdf0ce 100%);padding:14px;border-radius:12px;
     margin-bottom:14px;border:1px solid #f4d59a;display:none;}
@@ -426,11 +456,8 @@
   .items-table th{padding:8px 4px;text-align:left;font-size:9px;color:#6b7280;text-transform:uppercase;letter-spacing:.08em;border-bottom:2px solid #1a3a2a;overflow-wrap:break-word;}
   .items-table th:nth-child(3),.items-table th:nth-child(4),.items-table th:nth-child(5){text-align:right;}
   .items-table td{padding:10px 4px;border-bottom:1px solid #f1f5e9;vertical-align:middle;overflow-wrap:break-word;}
-  .items-table td:nth-child(1){width:30px;text-align:center;}
-  .items-table td:nth-child(2){width:55%;}
-  .items-table td:nth-child(3){width:8%;text-align:center;}
-  .items-table td:nth-child(4){width:17%;text-align:right;}
-  .items-table td:nth-child(5){width:15%;text-align:right;}
+  .items-table td:nth-child(1){width:24px;text-align:center;}
+  .items-table td:nth-child(2){width:100%;}
   .receipt-totals{margin-top:12px;}
   .receipt-totals table{width:100%;border-collapse:collapse;table-layout:fixed;}
   .receipt-totals td{padding:7px 0;font-size:11px;border-bottom:1px solid #f1f5e9;overflow-wrap:break-word;white-space:normal;}
@@ -642,6 +669,13 @@
             <div class="pos-product-grid-header">
               <h3>📦 Products</h3>
               <span class="pos-product-count" id="pos-product-count">0 products</span>
+            </div>
+            <!-- Barcode Scanner -->
+            <div class="pos-barcode-wrap" style="margin-bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <label style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;">📟 Barcode Scanner</label>
+              <input class="input-field" id="pos-barcode" placeholder="Scan or type barcode…" style="flex:1;min-width:200px;" oninput="onBarcodeInput(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();scanBarcode();}"/>
+              <button class="btn-primary btn-sm" onclick="scanBarcode()" style="white-space:nowrap;">Scan / Add</button>
+              <div id="pos-barcode-hint" style="font-size:11.5px;color:var(--muted-2);margin-left:auto;white-space:nowrap;">Tip: Most barcode scanners send "Enter" automatically</div>
             </div>
             <div class="filter-bar" style="margin-bottom:14px;">
               <input class="input-field" id="pos-search" placeholder="🔍 Search products to add…" style="flex:1;min-width:160px;" oninput="renderPOSProducts()" onkeydown="if(event.key==='Enter'){event.preventDefault();}"/>
@@ -1624,7 +1658,7 @@ function showSection(id){
   if(id==='inventory') loadInventory();
   if(id==='customers') loadCustomers();
   if(id==='suppliers') loadSuppliers();
-  if(id==='sales'){ loadSales(); loadSuspendedSales(); }
+  if(id==='sales'){ loadSales(); loadSuspendedSales(); setTimeout(()=>$('#pos-barcode')?.focus(), 100); }
   if(id==='expenses') loadExpenses();
   if(id==='purchases') loadPurchases();
   if(id==='users') loadUsers();
@@ -2115,9 +2149,50 @@ function addToCart(pid){
     if(line.qty + 1 > p.stock){ toast('Not enough stock','warn'); return; }
     line.qty++;
   } else {
-    APP.cart.push({productId: pid, name: p.name, price: p.sellPrice, cost: p.buyPrice, qty:1});
+    APP.cart.push({productId: pid, name: p.name, sku: p.sku, type: p.type, price: p.sellPrice, cost: p.buyPrice, qty:1, imageUrl: p.imageUrl});
   }
   renderCart();
+}
+/* ============================================================
+   BARCODE SCANNER (POS)
+   ============================================================ */
+let barcodeBuffer = '';
+let barcodeTimer = null;
+function onBarcodeInput(value){
+  barcodeBuffer = value;
+  if(barcodeTimer) clearTimeout(barcodeTimer);
+  // Auto-scan after a short pause so handheld scanners (which type fast) trigger once
+  barcodeTimer = setTimeout(()=>{ if(barcodeBuffer.trim()) scanBarcode(); }, 150);
+}
+async function scanBarcode(){
+  const input = $('#pos-barcode');
+  const code = (input ? input.value : barcodeBuffer || '').trim();
+  if(!code){ toast('Scan or enter a barcode first','warn'); if(input) input.focus(); return; }
+  const btn = document.querySelector('.pos-barcode-wrap button');
+  try{
+    const res = await api('/api/inventory/barcode/' + encodeURIComponent(code));
+    const p = res;
+    // Add to cart with qty 1
+    const line = APP.cart.find(i => i.productId === p.id);
+    if(line){
+      if(line.qty + 1 > p.stock){ toast('Not enough stock for ' + p.name,'warn'); }
+      else { line.qty++; renderCart(); toast('Added 1× ' + p.name,'success'); }
+    } else {
+      if(p.stock < 1){ toast('Out of stock: ' + p.name,'warn'); }
+      else {
+        APP.cart.push({productId: p.id, name: p.name, sku: p.sku, type: p.type, price: p.sellPrice, cost: p.buyPrice, qty:1, imageUrl: p.imageUrl});
+        renderCart();
+        toast('Scanned: ' + p.name + ' added','success');
+      }
+    }
+    input.value = '';
+    barcodeBuffer = '';
+    input.focus();
+  }catch(e){
+    toast('Barcode not found: ' + code,'error');
+    input.value = '';
+    input.focus();
+  }
 }
 function changeQty(pid, delta){
   const line = APP.cart.find(i => i.productId === pid); if(!line) return;
@@ -2154,22 +2229,30 @@ function renderCart(){
   if(APP.cart.length){
     empty.style.display = 'none';
     wrap.style.display = 'block';
-    wrap.innerHTML = APP.cart.map(i => {
+    wrap.innerHTML = APP.cart.map((i, idx) => {
       const p = APP.products.find(x => x.id === i.productId);
       const stock = p ? p.stock : 0;
       const imgHtml = i.imageUrl
         ? `<img src="${esc(i.imageUrl)}" alt="${esc(i.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
         : `<span class="no-img"><i class="fa-solid fa-image"></i></span>`;
+      const lineTotal = (i.price * i.qty);
+      const low = stock <= (p ? (p.minStock || 5) : 5);
       return `
-        <div class="pos-cart-item">
+        <div class="pos-cart-item${low?' pos-cart-item-low':''}">
+          <span class="pos-cart-item-line">${idx + 1}</span>
           <div class="pos-cart-item-thumb">${imgHtml}</div>
           <div class="pos-cart-item-info">
             <span class="pos-cart-item-name">${esc(i.name)}</span>
             <span class="pos-cart-item-sku">SKU: ${esc(i.sku||'—')}</span>
             <span class="pos-cart-item-price">${fmtMoney(i.price)} each</span>
+            <span class="pos-cart-item-line-total">${fmtMoney(lineTotal)}</span>
           </div>
           <div class="pos-cart-item-controls">
-            <input type="number" min="0" value="${i.qty}" onchange="setQty(${i.productId}, this.value)" class="pos-cart-item-qty-input"/>
+            <div class="pos-cart-item-qty-wrap">
+              <button class="pos-cart-item-qty-btn" onclick="changeQty(${i.productId}, -1)" title="Decrease">−</button>
+              <input type="number" min="0" value="${i.qty}" onchange="setQty(${i.productId}, this.value)" class="pos-cart-item-qty-input"/>
+              <button class="pos-cart-item-qty-btn" onclick="changeQty(${i.productId}, 1)" title="Increase">+</button>
+            </div>
             <button class="pos-cart-item-remove" onclick="removeLine(${i.productId})" title="Remove">×</button>
           </div>
         </div>`;
@@ -2372,21 +2455,17 @@ async function viewReceipt(id){
 
     const lines = items.map((i, idx) => `
       <tr>
-        <td style="padding:10px 6px;border-bottom:1px solid #f1f5e9;vertical-align:middle;width:44px;">
-          <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:#f1f5e9;color:#1a3a2a;border-radius:50%;font-size:11px;font-weight:700;">${idx+1}</span>
+        <td style="padding:10px 4px;border-bottom:1px solid #f1f5e9;vertical-align:middle;width:24px;text-align:center;">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:#f1f5e9;color:#1a3a2a;border-radius:50%;font-size:11px;font-weight:700;">${idx+1}</span>
         </td>
         <td style="padding:10px 6px;border-bottom:1px solid #f1f5e9;vertical-align:middle;">
-          <div style="font-weight:700;font-size:12.5px;line-height:1.25;">${esc(i.name)}</div>
-          <div style="font-size:10px;color:#6b7280;margin-top:1px;">SKU: ${esc(i.sku||'—')}</div>
-        </td>
-        <td style="padding:10px 6px;border-bottom:1px solid #f1f5e9;vertical-align:middle;text-align:center;">
-          <span style="font-variant-numeric:tabular-nums;font-weight:600;color:#1a3a2a;">${i.qty}</span>
-        </td>
-        <td style="padding:10px 6px;border-bottom:1px solid #f1f5e9;vertical-align:middle;text-align:right;">
-          <span style="font-variant-numeric:tabular-nums;color:#6b7280;font-size:11px;">${currency}${toNum(i.price).toFixed(2)}</span>
-        </td>
-        <td style="padding:10px 6px;border-bottom:1px solid #f1f5e9;vertical-align:middle;text-align:right;">
-          <span style="font-variant-numeric:tabular-nums;font-weight:700;color:#1a3a2a;">${currency}${(toNum(i.price)*toNum(i.qty)).toFixed(2)}</span>
+          <div style="font-weight:800;font-size:13px;line-height:1.25;color:#1a1a1a;">${esc(i.name)}</div>
+          <div style="font-size:9.5px;color:#6b7280;margin-top:1px;">SKU: ${esc(i.sku||'—')}</div>
+          <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:6px;font-size:11px;">
+            <span style="color:#1a3a2a;font-weight:700;">Qty ${i.qty}</span>
+            <span style="color:#6b7280;">${currency}${toNum(i.price).toFixed(2)}</span>
+            <span style="color:#1a3a2a;font-weight:700;">${currency}${(toNum(i.price)*toNum(i.qty)).toFixed(2)}</span>
+          </div>
         </td>
       </tr>
     `).join('');
@@ -2431,10 +2510,7 @@ async function viewReceipt(id){
             <thead>
               <tr>
                 <th style="padding:9px 4px;text-align:left;font-size:9px;color:#6b7280;text-transform:uppercase;letter-spacing:.08em;border-bottom:2px solid #1a3a2a;">#</th>
-                <th style="padding:9px 4px;text-align:left;font-size:9px;color:#6b7280;text-transform:uppercase;letter-spacing:.08em;border-bottom:2px solid #1a3a2a;">Item</th>
-                <th style="padding:9px 4px;text-align:center;font-size:9px;color:#6b7280;text-transform:uppercase;letter-spacing:.08em;border-bottom:2px solid #1a3a2a;">Qty</th>
-                <th style="padding:9px 4px;text-align:right;font-size:9px;color:#6b7280;text-transform:uppercase;letter-spacing:.08em;border-bottom:2px solid #1a3a2a;">Unit Price</th>
-                <th style="padding:9px 4px;text-align:right;font-size:9px;color:#6b7280;text-transform:uppercase;letter-spacing:.08em;border-bottom:2px solid #1a3a2a;">Total</th>
+                <th style="padding:9px 4px;text-align:left;font-size:9px;color:#6b7280;text-transform:uppercase;letter-spacing:.08em;border-bottom:2px solid #1a3a2a;">Item / Qty · Unit Price · Amount</th>
               </tr>
             </thead>
             <tbody>${lines}</tbody>
@@ -2496,13 +2572,9 @@ function printReceipt(){
   popup.document.write('.receipt-items-title{font-size:10px;color:#6b7280;text-transform:uppercase;letter-spacing:.08em;margin:12px 0 6px;}');
   popup.document.write('.items-table{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed;}');
   popup.document.write('.items-table th{padding:8px 4px;text-align:left;font-size:9px;color:#6b7280;text-transform:uppercase;letter-spacing:.08em;border-bottom:2px solid #1a3a2a;overflow-wrap:break-word;}');
-  popup.document.write('.items-table th:nth-child(3),.items-table th:nth-child(4),.items-table th:nth-child(5){text-align:right;}');
   popup.document.write('.items-table td{padding:10px 4px;border-bottom:1px solid #f1f5e9;vertical-align:middle;overflow-wrap:break-word;}');
-  popup.document.write('.items-table td:nth-child(1){width:30px;text-align:center;}');
-  popup.document.write('.items-table td:nth-child(2){width:55%;}');
-  popup.document.write('.items-table td:nth-child(3){width:8%;text-align:center;}');
-  popup.document.write('.items-table td:nth-child(4){width:17%;text-align:right;}');
-  popup.document.write('.items-table td:nth-child(5){width:15%;text-align:right;}');
+  popup.document.write('.items-table td:nth-child(1){width:24px;text-align:center;}');
+  popup.document.write('.items-table td:nth-child(2){width:100%;}');
   popup.document.write('.receipt-totals{margin-top:12px;}');
   popup.document.write('.receipt-totals table{width:100%;border-collapse:collapse;table-layout:fixed;}');
   popup.document.write('.receipt-totals td{padding:7px 0;font-size:11px;border-bottom:1px solid #f1f5e9;overflow-wrap:break-word;white-space:normal;}');
